@@ -77,3 +77,4 @@ qmk-hid
 
 # Qualcomm Snapdragon support packages
 qcom-firmware-extract
+qcom-firmware-compat

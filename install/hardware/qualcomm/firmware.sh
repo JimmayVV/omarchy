@@ -11,6 +11,13 @@
 # has the Windows partition on disk. The installer builds the boot image once
 # after every hardware leaf has run, so nothing is rebuilt here.
 #
+# Audio needs two names as well as firmware: the topology the device tree's
+# sound model asks linux-firmware for, and the card configuration
+# alsa-ucm-conf picks by DMI. A laptop neither upstream has been told about
+# gets no sound card at all, though its hardware is one they already support.
+# qcom-firmware-compat carries those names, one line each, until upstream
+# takes them; it is inert on a machine upstream already knows.
+#
 # Until the audio DSP firmware is present its driver cannot load; the failing
 # probe resets the USB-C mux, which drops a root disk attached over USB-C and
 # hangs the boot. Keep the driver blacklisted while that firmware is absent;
@@ -18,7 +25,7 @@
 # `sudo qcom-firmware-extract` after providing it).
 
 if omarchy-hw-qualcomm-soc; then
-  omarchy-pkg-add linux-firmware-qcom qcom-firmware-extract
+  omarchy-pkg-add linux-firmware-qcom qcom-firmware-extract qcom-firmware-compat
 
   qcom-firmware-extract --install --no-rebuild
 
