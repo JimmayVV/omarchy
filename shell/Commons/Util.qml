@@ -125,6 +125,16 @@ QtObject {
     return text.slice(0, -1)                                     // Backspace: char
   }
 
+  // True when the event types one printable character into a filter. Keypad
+  // keys carry KeypadModifier (digits included, with NumLock on), so it counts
+  // as no modifier; Ctrl, Alt and Super chords belong to shortcuts.
+  function typesFilterText(event) {
+    if (!event.text || event.text.length !== 1) return false
+    var code = event.text.charCodeAt(0)
+    if (code < 32 || code === 127) return false
+    return (event.modifiers & ~(Qt.ShiftModifier | Qt.KeypadModifier)) === Qt.NoModifier
+  }
+
   // Layout normalization shared by bar config consumers
   // so the two never drift. Entries are deep-cloned to decouple from the
   // input config; consumers can mutate without leaking back to shell.json.
